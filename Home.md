@@ -4,6 +4,13 @@
 
 **当前版本：`0.11.0`** · [主仓库](https://github.com/magicapple123/ResumeForge) · [下载 Release](https://github.com/magicapple123/ResumeForge/releases)
 
+> ⚠️ **本 Wiki 是 `0.11.0` 时点的快照，为「导航 + 索引」而建，不随每次发版自动更新。**
+> 界面细节、功能清单与版本相关信息**请以主仓库为准**：
+> [README](https://github.com/magicapple123/ResumeForge#readme) ·
+> [`docs/` 文档目录](https://github.com/magicapple123/ResumeForge/tree/main/docs) ·
+> [CHANGELOG](https://github.com/magicapple123/ResumeForge/blob/main/CHANGELOG.md) ·
+> [最新 Release](https://github.com/magicapple123/ResumeForge/releases)
+
 ---
 
 ## 这是什么
