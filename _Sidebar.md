@@ -11,5 +11,8 @@
 
 **Upstream**
 [Main repository](https://github.com/magicapple123/ResumeForge)
+[Official website](https://magicapple123.github.io/ResumeForge-official/)
+[Online FAQ (indexable)](https://magicapple123.github.io/ResumeForge-official/en/faq.html)
+[Online user guide](https://magicapple123.github.io/ResumeForge-official/en/docs.html)
 [CHANGELOG](https://github.com/magicapple123/ResumeForge/blob/main/CHANGELOG.md)
 [Releases](https://github.com/magicapple123/ResumeForge/releases)
