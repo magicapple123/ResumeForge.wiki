@@ -1,179 +1,161 @@
-# 简历通 ResumeForge · Wiki
+# ResumeForge Wiki
 
-> 本地优先的 AI 简历工作台。单用户单机运行，业务数据默认只存在本机 SQLite。
+English · [简体中文](Home.zh-CN)
 
-**当前版本：`2.0.0`** · [在线体验（免安装）](https://magicapple123.github.io/ResumeForge-official/demo.html) · [主仓库](https://github.com/magicapple123/ResumeForge) · [官网](https://magicapple123.github.io/ResumeForge-official/) · [下载 Release](https://github.com/magicapple123/ResumeForge/releases)
+Version: 2.3.0 · [Main repository](https://github.com/magicapple123/ResumeForge) · [CHANGELOG](https://github.com/magicapple123/ResumeForge/blob/main/CHANGELOG.md) · [Releases](https://github.com/magicapple123/ResumeForge/releases)
 
-> 本 Wiki 随 2.0.0 更新。界面细节与字段级说明以主仓库为准：
-> [README](https://github.com/magicapple123/ResumeForge#readme) ·
-> [`docs/` 文档目录](https://github.com/magicapple123/ResumeForge/tree/main/docs) ·
-> [CHANGELOG](https://github.com/magicapple123/ResumeForge/blob/main/CHANGELOG.md) ·
-> [最新 Release](https://github.com/magicapple123/ResumeForge/releases)
+> This Wiki is updated for 2.3.0; field-level details follow the main repository README, `docs/` and the user guide.
 
 ---
 
-## 这是什么
+## What it is
 
-求职期间的资料是散的：JD 在收藏夹、简历有七八个版本、投递进度记在备忘录、面试完就忘了被问什么。
+Job-search material is scattered: a JD is in your bookmarks, the Resume exists in eight "final" files, application progress lives in notes, and interview questions are forgotten afterwards.
 
-更要紧的是另一个问题：**AI 会替你把简历写得很漂亮，也会替你编。** 简历工具最危险的行为不是排版难看，而是把你没做过的事写进去——面试官追问两句就露馅。
+There is a second, more serious problem: **a generative model polishes wording and also fabricates.** The greatest risk in a Resume tool is writing something that never happened — it unravels at the first follow-up question. ResumeForge therefore separates **facts** from **wording** and manages them independently. Only entries marked "confirmed" in the Fact ledger take part in generation; school, company and project names in the output are compared entry by entry against the Profile library, and a mismatch raises an **anti-fabrication warning**. If the body still contains 【待补】 ("to fill") markers, export is blocked and the exact positions are listed.
 
-ResumeForge 的做法是**把「事实」从「表述」里拆出来单独管一份**：只有状态为「已确认」的台账条目才会作为事实参与 AI 生成，生成结果里的学校 / 公司 / 项目名会与资料库逐条比对，不一致时给出**防虚构警告**。
+Around that core, Jobs and Profile material are inputs, Resumes are the output, the apply desk and Job tracker handle execution and feedback, and mock interviews and interview deep dives test the result — then feed what you learn back into the Resume.
 
-围绕这条主线：岗位与资料是输入，简历是产物，投递台与求职进度是执行与反馈，模拟面试与面试深挖是检验——检验的结果又能反过来修简历。
-
-**2.0.0 带来三件看得见的变化**：正式发行 **macOS 版**（`.dmg` 安装包与双击即用的 `start.command`）；资料域改称
-**方案（Plan）→ 板块（Section）→ 条目（Entry）→ 字段（Field）**，「方案」只记录参与哪些板块、不复制资料；
-制作台的「文档模式」可切 **普通简历 / 长 CV**，篇幅上限末尾还有**「不限」**，长经历不必硬塞进三页。
+<p align="center">
+  <img src="https://raw.githubusercontent.com/magicapple123/ResumeForge/main/docs/images/home-en.png" alt="ResumeForge home: checklist, Job and Resume counts and color-coded upcoming reminders" width="900">
+</p>
 
 ---
 
-## 从这里开始
+## Where to start
 
-| 我想…… | 去哪 |
+| I want to… | Go to |
 | --- | --- |
-| 先看看它长什么样，不装也行 | **[在线体验](https://magicapple123.github.io/ResumeForge-official/demo.html)**（只读演示，数据为虚构样本） |
-| 把它装到自己电脑上跑起来 | **[快速开始](快速开始)** |
-| 弄清每个界面怎么用 | **[功能指南](功能指南)** |
-| 配置大模型 API Key | **[功能指南 § 配置大模型](功能指南)** |
-| 解决启动失败 / 装不上依赖 | **[常见问题](常见问题)** 或 **[排错与升级](排错与升级)** |
-| 知道我的数据去了哪、安不安全 | **[功能指南 § 数据与隐私](功能指南)** |
-| 从 1.x 升上来，旧数据怎么办 | **[排错与升级 § 从 1.x 到 2.0](排错与升级)** |
-| 参加这个项目的开发 | 见本页下方的「参与开发」一节 |
-| 看完整的字段级说明 | [使用指南](https://github.com/magicapple123/ResumeForge/blob/main/docs/user-guide.md)（最权威） |
+| See what it looks like without installing | **[Live demo](https://magicapple123.github.io/ResumeForge-official/demo.html)** (read-only; fictional sample data) |
+| Install it on my computer | **[Quick Start](Quick-Start)** |
+| Learn what each screen does | **[Feature Guide](Feature-Guide)** |
+| Configure a model | **[Quick Start](Quick-Start)** → Configure a model |
+| Fix a startup or dependency problem | **[FAQ](FAQ)** or **[Troubleshooting and upgrade](Troubleshooting-and-Upgrade)** |
+| Know where my data goes | **[Feature Guide](Feature-Guide)** → Data and privacy |
+| Load the bundled demo dataset | **[Quick Start](Quick-Start)** → the full setup walkthrough |
+| Join the project | See Contributing below |
+| Read the full field reference | [User guide](https://github.com/magicapple123/ResumeForge/blob/main/docs/user-guide.md) (the authoritative source) |
 
 ---
 
-## 2.0 更新要点
+## What's new in 2.x
 
-### ① 从 1.x 升上来：整包归档，然后建一个空库
+### One update window on Windows
 
-**1.x → 2.0 是唯一会动数据库的升级，方向是「归档」而不是「搬迁」。** 首次启动会读库里的 `app_schema_epoch` 判定为 pre-2.0 库，把整个数据目录打成一份整包归档放到 `legacy-archive/<时间戳>/`，校验通过后才移走旧库、新建空库。**不搬数据、不回填**——新库从空白资料库开始，旧数据完整留在归档里。
+In the Windows desktop build, the update prompt at startup, Settings and the About screen now open the **same in-app update window**. Release notes follow the interface language, and the window reports download, SHA-256 verification and restart-and-install progress. Before installing, it waits for the old back end to release its listening port; if the port is still held or the process cannot be confirmed stopped, the install is blocked rather than overwriting running files. See [Troubleshooting and upgrade](Troubleshooting-and-Upgrade).
 
-> ⚠️ **升级前先想清楚这件事**：2.0 里不会出现你 1.x 的岗位与简历。旧库仍在 `legacy-archive/<时间戳>/files/`，需要时用 1.0.2 的代码打开；`package/` 里的 zip 是兜底副本，不要删。回滚步骤与「1.x 的备份包 2.0 不导入」的原因见 **[排错与升级](排错与升级)**。
+### Desktop builds on three platforms
 
-### ② macOS 正式发行
+Official builds cover Windows 10/11 (x64), macOS 14+ and Linux (x86_64 / aarch64, glibc ≥ 2.31). On startup the interface language follows the system language — Chinese systems get Chinese, other systems default to English, and a language you chose manually always wins. Linux is a single-file AppImage (or a portable archive) that you replace manually; see [Quick Start](Quick-Start) for the package matrix.
 
-`ResumeForge-<版本>-x64.dmg` / `-arm64.dmg` 安装版（**两份都是对应的真实架构**，按机型选），以及解压即用的 `-macos.zip` 便携包。便携包双击 `start.command`，缺运行时会下载**便携版** Python / Node 到项目内的 `runtime/tools/`，不写 `/usr/local`、不需要管理员密码、不碰 Homebrew / nvm；删掉项目目录即卸载干净。安装包未签名、未公证，首次打开被系统拦下时**右键 →「打开」**放行。
+### New capabilities: recognition and voice
 
-### ③ 资料域改成「方案 / 板块 / 条目 / 字段」
-
-「我的资料」现在是 **13 个板块 + 当前方案**：方案只记录「名称 + 参与哪些板块」，**不复制资料**，任何方案内的编辑立刻对所有方案可见；切换方案只影响此后新建 / 生成 / 网申的取数，已保存的简历与正在编辑的草稿不变。板块可自建（如开源贡献），任何板块都能加自定义字段并指定它在纸面上的位置（标题行 / 元信息 / 正文前后灰字 / 正文 / 隐藏）。
-
-### ④ 制作台：长 CV、版式与分页、版本与岗位变体、双语
-
-- **文档模式**可在普通简历（1–3 页）与**长 CV（1–10 页）**之间切换，两者篇幅末尾都有**「不限」**；切回普通模式时超页会自动夹紧并提示。
-- **版式与分页**：全局字体字号、字距行距、页边距与局部排版；板块与条目都能设「从新页开始 / 整块不跨页」，页面概览按真实 PDF 同一条管线测量。
-- **版本与岗位变体**：把当前内容与排版存成不可变快照、逐字段看「旧值 → 新值」；岗位变体独立编辑、可选择性同步、可存独立排版。
-- **双语版本与术语表**：中英字段对照、逐字段生成翻译候选并逐项采纳，数据集级术语表可锁定固定译法。
-
-### ⑤ 回收站扩到 22 类
-
-删除的内容先进回收站、可批量恢复，只有二次确认才真正销毁。2.0 新增「方案 / 自建板块 / 自建字段 / 资料条目」四类。
+Scanned PDFs and certificate photos can be turned into text by the configured **recognition engine**; text PDFs still go through the local `pypdf` path. You can dictate a Profile entry and proofread it field by field before insertion. Mock interviews add configurable interviewer voices and an optional, local-only camera recording. Each of these has a short section in the [Feature Guide](Feature-Guide), with links to the main repository for field-level detail.
 
 ---
 
-## 核心概念：为什么值得用
+## Core concepts: why it matters
 
-### 事实台账——防虚构的机制
+### Fact ledger: the anti-fabrication mechanism
 
-每条要写进简历的说法记成一条，包含四件事：**原始事实**、**简历表述**、**承担程度**（参与 / 负责模块 / 主导 / 项目负责人）与**个人边界**。三道闸门：
+Each claim you intend to put on a Resume is recorded with four things: the **original fact**, the **Resume wording**, **how strongly you own it** (participated / owned a module / led / project owner) and **your personal boundary**. Three gates apply:
 
-1. 只有「**已确认**」的条目会作为事实参与 AI 生成，未确认的说法被**显式避开**；
-2. 生成结果里的学校 / 公司 / 项目名自动与资料库**逐条比对**，不一致时给出警告；
-3. 正文还留着【待补】标记时，导出会被**直接拦下并指出具体位置**。
+1. Only **confirmed** entries take part in AI generation; unconfirmed claims are explicitly avoided;
+2. School, company and project names in generated output are compared **entry by entry** against the Profile library, with a warning on any mismatch;
+3. If the body still holds 【待补】 markers, export is blocked and the exact positions are named.
 
-### 匹配度不输出百分比评分
+### Match analysis has no percentage
 
-结论只能是五类：**已匹配 / 表达缺口 / 证据不足 / 真实缺口 / 待确认**。因为分数会让人误以为它能决定投递结果，而五类结论说明的是「为什么」，可以直接指导改简历。另有一个 0–100 的**匹配度参考分**，但明确标注 **仅作展示辅助、不参与投递准入**（准入仍只由五类结论决定），并带免责说明。
+The verdict is one of five types: **Matched / Expression gap / Insufficient evidence / Real gap / To be confirmed**. A percentage makes people believe it can predict the outcome of an application, while the five verdicts explain *why* and tell you directly what to change. A separate 0–100 **reference score** is display-only, **never part of applying admission**, and always carries a disclaimer.
 
 ---
 
-## 主要功能一览
+## Features at a glance
 
-| 模块 | 一句话 |
+| Area | What you can do |
 | --- | --- |
-| 📋 岗位管理 | 手动填写、粘贴招聘信息、贴截图或上传文档识别；一次粘贴多份会自动拆分并先让你逐条确认；备选岗位暂存待核对的信息、之后一键导入正式岗位；可批量设置状态或删除 |
-| 📈 匹配度与选岗 | 需求解读给出结构化需求与原文证据；匹配度只出五类结论（不带百分比）外加 0–100 参考分；批量适配度分析逐一给结论并按参考分排序，AI 对比选岗可勾选 2–12 个岗位横向排出适合程度，两者都能后台跑并存进「分析记录」 |
-| 👤 个人资料库 | **13 个板块 + 当前方案**：方案只记参与范围、不复制资料；板块可自建，任何板块都能加自定义字段并指定纸面位置；每个板块可在资料页单独显示 / 隐藏 |
-| 🧾 事实台账 | 事实与表述分离，只有「已确认」的条目参与生成，未确认的说法显式避开 |
-| 📝 网申资料 | 证件、学籍、家庭、到岗等信息统一管理的网申补充区，可粘贴整页栏目识别；填表时学到的新字段落这里、下次自动预填；**生成简历不读它** |
-| 🤖 AI 定制简历 | 按 JD 筛选事实并流式生成，可选美化强度、篇幅（含 **「不限」**）、字号与 6 套内置模板；文档模式可切**普通简历 / 长 CV** |
-| ✍️ 自行编写简历 | 从个人资料预填后自由修改，页签与可见字段跟随「当前方案」（创建时冻结），编辑器旁保留岗位参考；写作增强（STAR 量化、话术、润色、中英互译、版本差异）都在本机计算，选中一段右键即可只改那一段 |
-| 🛡 质量与合规 | 查重 / 敏感词 / 夸大风险 / 深挖风险 / 合规 / ATS 本地检测，与事实台账联动；防虚构校验逐条比对学校、公司、项目名 |
-| 📄 多格式导出 | PDF / Word / HTML / Markdown / txt **由服务端同一份排版结果渲染**，同字段、同顺序；JSON 输出完整文档结构（含纸面位置与版式，**不受篇幅上限影响**）；预览可切「**精确**」看到导出引擎排出的那份 PDF；超页时**不自动缩字号**，按上限截断并如实提示 |
-| 📦 交付包与分享包 | 交付包把所选格式打成一个 zip（可归档原件与哈希清单）；离线分享包是脱敏 HTML / PDF + 只读快照，可选「可评论」并导入回传批注逐条处理 |
-| 🚀 投递台 | 按关键词与城市自动采集岗位入库，确认过的岗位排队后驱动本机浏览器投递，只接纳来源在招聘网站内的岗位（**会访问招聘网站的链路之一**） |
-| 🖥 网申填表 | 独立专用浏览器打开官网网申页，整页读取后逐条核对再填；**只填不交**、只往文本类控件写值；可另开**放宽模式**代点下拉与弹层选项，「填表时学到的」把认不出的框就地记进网申资料（**会访问招聘网站的链路之二**） |
-| 🎯 求职进度、提醒与内推 | 一家公司一条记录走完「已投递 → 筛选中 → 测评 → 面试 → Offer」，粘邮件或截图即可识别进展；提醒按紧急度分色；内推记录内推人、内推码与转化率 |
-| 🎤 面试全流程 | 模拟面试逐轮追问后给维度评分与建议；按岗位出基础 / 项目深挖 / 反问三类题；面试深挖按台账逐条压力测试，用「已验证 / 部分验证 / 未验证 / 存在矛盾」代替分数；面经与成文知识库可检索 |
-| 🗂 资料箱与表达资产库 | 证书、作品、链接与笔记集中管理并可带附件，文件副本集中预览；收藏好用的表达，换简历时一键插入 |
-| 📈 求职统计 | 转化与卡点、时间与节奏、渠道与去向、简历与健康度四个主题，每张图各有标题与口径 |
-| 💬 求职助手「投投」 | 流式问答，可查库、可引用资料，**只在明确要求时写数据**；单击悬浮球开助手、**双击开剪贴板**；默认关的「助手放宽模式」提前告知后才读完整资料 |
-| ♻️ 回收站 | **22 类**内容删除后先进回收站，支持批量恢复或彻底删除，二次确认才真销毁 |
+| Job management | Fill in a Job by hand, paste a posting, or paste a screenshot / upload a document for recognition; several postings pasted at once are split and confirmed one by one |
+| Match analysis and Job selection | A structured JD reading with quotes from the original; five verdicts (no percentage) plus a display-only reference score; batch analysis and AI comparison of 2–12 Jobs |
+| Profile library | 13 Sections plus a Current Plan; Plans record which Sections take part and copy no material; Custom Sections and Custom Fields can choose a paper placement |
+| Fact ledger | Facts and wording are separate; only confirmed claims take part in generation and unconfirmed ones are explicitly avoided |
+| Web form profile | IDs, student status, family and availability in a supplement beside your Resume material; the Web form reads it, Resume generation does not |
+| AI-tailored Resume | Generation filtered by the JD, with enhancement strength, length (including **Unlimited**), font size and 6 built-in Templates |
+| Write the Resume yourself | Pre-fill from your Profile, then edit freely; writing aids (STAR quantification, phrasing, polishing, translation, version diff) are computed locally |
+| Quality and compliance | Duplicate, sensitive-word, exaggeration, deep-dive, compliance and ATS checks, all local and linked to the Fact ledger |
+| Multi-format export | PDF / Word / HTML / Markdown / txt rendered from one shared layout result; JSON carries the full document structure; exact preview shows the exported PDF |
+| Delivery pack and share pack | A zip with chosen formats and hashes; a redacted offline share pack with an optional comment-return file |
+| The apply desk | Collect Jobs by keyword and city, then drive your own local browser to apply; recruiting sites are visited only when you explicitly start it |
+| Web form | A dedicated browser reads a corporate form and fills text-like controls only; it **fills, it never submits** |
+| Job tracker, reminders and referrals | One record per company from applied to offer; color-coded reminders and referral conversion tracking |
+| Interview preparation | Personalized question bank, round-by-round mock interviews, interview deep dive against the Fact ledger and searchable Interview notes |
+| Material library and Expression library | Certificates, portfolio items, links and notes with attachments; save wording you like and insert it into another Resume |
+| Job search analytics | Conversion, timing, channels and Resume health, each chart with its own title and definition |
+| Job assistant (Toutou) | Streaming chat that can look things up and only writes data when you explicitly ask; opens from the Toutou bubble on any page |
+| Trash | 24 kinds of content go to the Trash first and can be restored; only a second confirmation really destroys anything |
+| Company research | Enter a company name to get source cards plus a web brief with numbered citations; deep research is off by default and billed per query |
+| External resumes | Upload a Resume made elsewhere as a read-only snapshot for text-level checks and interview material — never an editable Resume |
+| Job preferences | Long-term constraints such as target role family, cities and salary floor constrain the assistant only, never Resume content |
+| Login status | Check the apply browser, Web form browser and portal cookie independently; an unreadable signal says "Unknown", not "Expired" |
+| Scanned-document OCR | Pictures and scans without a text layer are recognized by the configured engine; text PDFs stay on the local `pypdf` path |
+| Interview camera | Optional, local-only video recording for presence feedback; off by default, video only, excluded from backups, expires after 7 days |
+| Assistant memory | Seven kinds of job-search fact remembered locally; automatic extraction is off by default and each use is disclosed under the reply |
+| Follow-up sweep | With task cards on, a background check lists active applications with no update for over 7 days; cards only state facts |
+| Delivery receipt | After "I've submitted", a receipt shows which Resume version went out, what was filled and which manual steps remain |
 
-完整特性清单（**77 项**，含字段细节）见 [README 的「功能特性」表](https://github.com/magicapple123/ResumeForge/blob/main/README.zh-CN.md#-功能特性)。
-
----
-
-## 数据与隐私（三句话版）
-
-- **默认留在本机。** 业务数据存在本机数据目录（主库 `resume_forge.db`；多数据集时 `datasets/` 下还有各自的库）。桌面安装版 Windows 在 `%APPDATA%\ResumeForge\data`，macOS 在 `~/Library/Application Support/ResumeForge/data`；附件与照片也在同一目录，导出、渲染、PDF 生成都在本机完成。
-- **只有你主动配置并触发的动作才会发出请求。** 发送对象是你自己填地址和密钥的模型服务商；**照片不会发送给模型**。
-- **默认只监听回环地址。** 这是**单用户**工具，没有账号体系，暴露到局域网或公网等于把数据库交给别人。
-
-**有两条链路会访问招聘网站**：**投递台**（采集 + 投递）与**网申填表**。两者都通过 CDP 连接你自己登录的浏览器，**不保存密码、Cookie、令牌或验证码**，扫码登录由你在浏览器窗口里完成；网申**只填不交**。
-
-细节见 **[功能指南 § 数据与隐私](功能指南)** 与 [SECURITY.md](https://github.com/magicapple123/ResumeForge/blob/main/SECURITY.md)。
+The full feature list (**83 items**, with field-level detail) is in the [README feature table](https://github.com/magicapple123/ResumeForge/blob/main/README.md#-features).
 
 ---
 
-## Wiki 页面
+## Data and privacy (in three points)
 
-| 页面 | 内容 |
+- **Everything stays on your machine by default.** Business data lives in a local data directory (main database `resume_forge.db`; Windows desktop builds use `%APPDATA%\ResumeForge\data`, macOS uses `~/Library/Application Support/ResumeForge/data`). Attachments and photos live in the same directory; exporting, rendering and PDF generation all happen locally.
+- **Only actions you configure and trigger send requests.** Photos are never sent to a model; scanned documents are sent to DeepSeek OCR or the model provider selected in the recognition engine settings, and the setting is shown in the app. Interview camera frames go only to the model you configured for presence feedback; recordings stay on this machine and are excluded from backups.
+- **It listens on the loopback address only.** This is a single-user tool with no account system; exposing it to a LAN or the internet is equivalent to publishing your database.
+
+Two paths visit recruiting sites: the **apply desk** (collection and applying) and the **Web form**. Both connect over CDP to a browser you signed into yourself, store no password, cookie, token or verification code, and the Web form only fills — it never submits. See [Feature Guide](Feature-Guide) → Data and privacy and [SECURITY.md](https://github.com/magicapple123/ResumeForge/blob/main/SECURITY.md).
+
+---
+
+## Wiki pages
+
+| Page | Contents |
 | --- | --- |
-| **[快速开始](快速开始)** | 环境要求、五种发行包怎么选、安装版 / 一键启动、手动启动、首次配置 |
-| **[功能指南](功能指南)** | 按求职流程串起各功能的用法与关键概念 |
-| **[常见问题](常见问题)** | 高频问题、错误提示对照、怎么反馈问题 |
-| **[排错与升级](排错与升级)** | 启动失败排查、数据备份、升级与回滚（含 1.x → 2.0 归档） |
+| **[Quick Start](Quick-Start)** | Requirements, which build to choose, installer / one-click launcher / manual start, first-time setup (an English and a 简体中文 version of every page are linked from the sidebar) |
+| **[Feature Guide](Feature-Guide)** | Features in job-search order, with the key concepts behind them |
+| **[FAQ](FAQ)** | Frequent questions, error-message pointers and how to report feedback |
+| **[Troubleshooting and upgrade](Troubleshooting-and-Upgrade)** | Startup failures, data backup, upgrades and rollback, including the historical 1.x → 2.0 archive |
 
-> **Wiki 与仓库文档的分工**：本 Wiki 是**导航门户**，提供快速上手的路径与索引；**权威正文在仓库的 [`docs/`](https://github.com/magicapple123/ResumeForge/tree/main/docs) 目录**——字段级细节、架构设计、提示词调参等都在那里，且随代码一起更新。Wiki 里的链接会直接锚点到对应章节。
+> **Wiki versus repository docs:** this Wiki is a navigation portal, not the authoritative text. Field-level detail, architecture and prompt tuning live in the repository's [`docs/`](https://github.com/magicapple123/ResumeForge/tree/main/docs) directory and are updated together with the code.
 
 ---
 
-## 参与开发
+## Contributing
 
-技术栈：**React + TypeScript + Ant Design 6 + Vite**（前端）/ **FastAPI + SQLAlchemy 2.0 + SQLite**（后端）。
+Stack: **React + TypeScript + Ant Design 6 + Vite** (front end) / **FastAPI + SQLAlchemy 2.0 + SQLite** (back end). The front end uses pnpm 12.21.0, resolved by corepack from `packageManager`.
 
 ```powershell
-# 提交前请确认这两条命令都是绿的
+cd frontend; corepack pnpm install --frozen-lockfile
 cd backend;  .venv\Scripts\python.exe -m ruff check .; .venv\Scripts\python.exe -m pytest
-cd frontend; npm run format:check; npm run lint; npm test
+cd frontend; pnpm run format:check; pnpm run lint; pnpm test
 ```
 
-当前测试规模 **11,000+ 个用例**，后端覆盖率门槛 **80%**（低于门槛 CI 会失败）。
+The current suite has **11,000+ test cases**, with an 80% back-end coverage gate (CI fails below it). Before starting, read [CONTRIBUTING.md](https://github.com/magicapple123/ResumeForge/blob/main/CONTRIBUTING.md) and [AGENTS.md](https://github.com/magicapple123/ResumeForge/blob/main/AGENTS.md).
 
-开始之前请读 [CONTRIBUTING.md](https://github.com/magicapple123/ResumeForge/blob/main/CONTRIBUTING.md) 与 [AGENTS.md](https://github.com/magicapple123/ResumeForge/blob/main/AGENTS.md)（后者是仓库的长期维护规则，包含「一处逻辑只留一份实现」「新增迁移要同步更新测试」这类会直接影响 PR 能否通过的约定）。
+- Add a test that reproduces a bug before changing the implementation;
+- Update the README, `docs/user-guide.md`, the in-app guide and `CHANGELOG.md` together when user-visible behaviour changes;
+- A new table or column needs an Alembic migration and a downgrade script;
+- Commit messages follow Conventional Commits (`feat:` / `fix:` / `docs:` …).
 
-- 修 bug 请先补一个能复现的测试，再改实现；
-- 用户可见的行为变化请同步更新 README、`docs/user-guide.md`、应用内使用指南与 `CHANGELOG.md`；
-- 新增数据表或列必须写 Alembic 迁移与降级脚本；
-- 提交信息遵循 Conventional Commits（`feat:` / `fix:` / `docs:` …）。
-
-**开发者文档索引**：[项目导航图](https://github.com/magicapple123/ResumeForge/blob/main/docs/PROJECT_MAP.md)（从功能倒查代码位置）·
-[架构设计](https://github.com/magicapple123/ResumeForge/blob/main/docs/architecture.md)（分层、数据模型、决策记录）·
-[简历文档模型](https://github.com/magicapple123/ResumeForge/blob/main/docs/resume-document-model.md)（字段的 v2 契约与布局规划）·
-[升级与回滚](https://github.com/magicapple123/ResumeForge/blob/main/docs/upgrading.md)（含 1.x → 2.0 归档细节）·
-[变更记录](https://github.com/magicapple123/ResumeForge/blob/main/CHANGELOG.md)（每个版本改了什么）。
+**Developer index:** [Project map](https://github.com/magicapple123/ResumeForge/blob/main/docs/PROJECT_MAP.md) · [Architecture](https://github.com/magicapple123/ResumeForge/blob/main/docs/architecture.md) · [Resume document model](https://github.com/magicapple123/ResumeForge/blob/main/docs/resume-document-model.md) · [Upgrade and rollback](https://github.com/magicapple123/ResumeForge/blob/main/docs/upgrading.md) · [CHANGELOG](https://github.com/magicapple123/ResumeForge/blob/main/CHANGELOG.md).
 
 ---
 
-## 许可证
+## License
 
 [Apache-2.0](https://github.com/magicapple123/ResumeForge/blob/main/LICENSE) © 2026 magicapple123
 
-- 可自由商用、修改、闭源分发或再许可，保留版权与许可声明、在修改过的文件中标注变更，并在分发时附带许可证副本。
-- **1.0.2 及更早版本以 MIT 授权发布**，该授权对这些版本持续有效且不可撤销；Apache-2.0 适用于之后的版本。
-- **代码授权不包含商标授权**：项目名称「简历通 ResumeForge」、图标与 logo 不随许可证一并授权。
+- You may use it commercially, modify it, distribute it closed-source or relicense it, provided you keep the copyright and license notices, mark changed files and ship a copy of the license.
+- Versions 1.0.2 and earlier were released under MIT; that license remains valid and irrevocable for those versions.
+- The code license does not include a trademark license: the name "ResumeForge", the icon and the logo are not licensed with it.
 
-如果这个项目帮你少踩了一个坑，去仓库给个 ⭐ 会让我知道它值得继续维护。
+If the project saved you from one avoidable mistake, a ⭐ on the repository lets the maintainer know it is worth continuing.
